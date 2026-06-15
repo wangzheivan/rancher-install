@@ -1,0 +1,7 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+rancher-install-key
+rancher-install-key.pub

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rancher 可视化安装器</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Rancher 可视化安装器</h1>
+      <p>Prime / Prime GC 单节点 RKE2 安装与 Nginx 发布</p>
+    </div>
+    <span class="status" id="health">READY</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>安装配置</h2>
+      <form id="install-form">
+        <div class="grid two">
+          <label>Rancher 类型
+            <select name="rancher_type" id="rancher-type">
+              <option value="prime">Prime</option>
+              <option value="prime-gc">Prime GC</option>
+            </select>
+          </label>
+          <label>Rancher 版本
+            <input name="rancher_version" id="rancher-version" value="v2.13.5">
+          </label>
+          <label>RKE2 版本
+            <input name="rke2_version" id="rke2-version" value="v1.34.7+rke2r1">
+          </label>
+          <label>Rancher 域名
+            <input name="hostname" required>
+          </label>
+        </div>
+
+        <h3>离线与镜像仓库</h3>
+        <div class="checkbox-row">
+          <label class="check"><input type="checkbox" name="offline" id="offline"><span>离线安装</span></label>
+          <label class="check"><input type="checkbox" name="skip_tls_verify"><span>跳过仓库 TLS 验证</span></label>
+        </div>
+        <div class="grid two">
+          <label>RKE2 集群镜像仓库
+            <input name="registry" id="registry">
+          </label>
+          <label>Mirrors
+            <input name="mirror" placeholder="默认复用镜像仓库">
+          </label>
+          <label>Endpoint
+            <input name="endpoint" placeholder="默认 https://仓库地址">
+          </label>
+        </div>
+
+        <h3>RKE2 节点</h3>
+        <div class="grid three">
+          <label>节点 IP
+            <input name="rke2_host" placeholder="192.168.50.21" required>
+          </label>
+          <label>SSH 用户
+            <input name="rke2_user" value="ubuntu">
+          </label>
+          <label>SSH 端口
+            <input name="rke2_port" type="number" value="22">
+          </label>
+        </div>
+
+        <h3>Nginx 节点</h3>
+        <div class="grid three">
+          <label>节点 IP
+            <input name="nginx_host" placeholder="192.168.50.20" required>
+          </label>
+          <label>SSH 用户
+            <input name="nginx_user" value="ubuntu">
+          </label>
+          <label>SSH 端口
+            <input name="nginx_port" type="number" value="22">
+          </label>
+        </div>
+
+        <h3>SSH 密钥</h3>
+        <div class="grid two">
+          <label>RKE2 SSH 私钥
+            <input type="file" id="rke2-key">
+          </label>
+          <label>Nginx SSH 私钥
+            <input type="file" id="nginx-key">
+          </label>
+        </div>
+        <input type="hidden" name="rke2_key_id">
+        <input type="hidden" name="nginx_key_id">
+
+        <h3>证书</h3>
+        <div class="grid two">
+          <label>证书模式
+            <select name="cert_mode" id="cert-mode">
+              <option value="self-signed">自签名证书</option>
+              <option value="uploaded">权威证书上传</option>
+            </select>
+          </label>
+          <label>授信 IP
+            <input name="trusted_ips" placeholder="192.168.50.20,192.168.50.21">
+          </label>
+          <label class="cert-upload">证书 cert/pem
+            <input type="file" id="cert-file">
+          </label>
+          <label class="cert-upload">证书 key
+            <input type="file" id="cert-key-file">
+          </label>
+        </div>
+        <input type="hidden" name="cert_upload_id">
+        <input type="hidden" name="key_upload_id">
+
+        <h3>Rancher Helm 参数</h3>
+        <div class="grid two">
+          <label>Bootstrap Password
+            <input name="bootstrap_password" type="password">
+          </label>
+          <label>TLS 模式
+            <select name="tls_mode">
+              <option value="external">external</option>
+              <option value="secret">ingress secret</option>
+            </select>
+          </label>
+        </div>
+        <div class="checkbox-row">
+          <label class="check"><input type="checkbox" name="private_ca" checked><span>privateCA</span></label>
+          <label class="check"><input type="checkbox" name="use_bundled_system_chart" checked><span>useBundledSystemChart</span></label>
+        </div>
+        <div class="grid two">
+          <label>Chart Repo
+            <input name="chart_repo" placeholder="默认按类型生成">
+          </label>
+          <label>Chart Package URL
+            <input name="chart_package_url" placeholder="可选，本地/离线 tgz URL">
+          </label>
+          <label>Chart Version
+            <input name="chart_version" placeholder="默认等于 Rancher 版本">
+          </label>
+          <label>额外 Helm Values
+            <textarea name="additional_values" placeholder="key=value 每行一个，auditLog.* 会被忽略"></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="preview-btn">预生成安装命令</button>
+          <button type="button" id="install-btn">执行安装</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel output">
+      <h2>命令预览</h2>
+      <pre id="preview">尚未生成</pre>
+      <h2>执行日志</h2>
+      <pre id="logs">等待执行</pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+:root {
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --line: #d8dde4;
+  --text: #20242a;
+  --muted: #657181;
+  --accent: #246b5d;
+  --danger: #a33a3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: 24px; margin-bottom: 4px; }
+h2 { font-size: 18px; }
+h3 { font-size: 15px; margin: 26px 0 12px; color: #303943; }
+p { color: var(--muted); margin-bottom: 0; }
+
+.status {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(520px, 1fr) minmax(420px, 0.8fr);
+  gap: 18px;
+  padding: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 14px;
+}
+
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #384351;
+}
+
+.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  width: auto;
+  color: #384351;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 16px;
+}
+
+input, select, textarea, button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  padding: 10px 14px;
+  border-color: var(--accent);
+  cursor: pointer;
+}
+
+button:first-child {
+  background: #fff;
+  color: var(--accent);
+}
+
+.output {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+}
+
+pre {
+  min-height: 220px;
+  max-height: 42vh;
+  overflow: auto;
+  background: #111820;
+  color: #d8f3e6;
+  border-radius: 6px;
+  padding: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 980px) {
+  .layout, .two, .three {
+    grid-template-columns: 1fr;
+  }
+  .checkbox-row {
+    gap: 12px;
+  }
+  .output {
+    position: static;
+  }
+}
